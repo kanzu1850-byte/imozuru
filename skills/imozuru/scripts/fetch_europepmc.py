@@ -32,6 +32,7 @@ def main():
         xml = Path(tmp) / "article.xml"
         result = subprocess.run([
             "curl", "--disable", "--silent", "--show-error", "--fail", "--proto", "=https",
+            "--retry", "2", "--retry-max-time", "105", "--connect-timeout", "10",
             "--max-time", "45", "--max-filesize", str(fetch.MAX_BYTES), "--output", str(xml),
             "--write-out", "%{http_code}", url,
         ], capture_output=True, encoding="utf-8")
