@@ -102,6 +102,7 @@ watch/          … 見張りの結果。<日付-時刻>.md
 - `chain.py` は `--log <topic_dir> --round <周>` を付けて回す。論文は候補を確かめてから DOI で引く。出て1年ほどの論文は `chain.py` が 0件を返すことがあるため、保存した本文の参考文献を grep するか検索役で補う。
 - 方向が2つ以上ありえるときは決め打ちしない。検索役を2本、別の仮説で並べて比べる。
 - `fetch.py` で保存し検査する: `OK` が出たものだけ `map.md` の原文の表に足す。`FAIL` は理由と URL を `log.md` に残す（有料・404・ログインが要る）。
+  - 管理プロキシ環境でローカル DNS が使えず、OpenAlex で対象の DOI と PMCID を確認できた場合は、`python scripts/fetch_europepmc.py <sources_dir> <name> <PMCID> <DOI>` で Europe PMC の公開全文 XML を取得する。HTTP 200、DOI の一致、本文の存在と通常の保存検査を確認する。
   - `FAIL` や有料で取れなかった定番は、届かなかったと書く前に別の置き場（著者ページや大学リポジトリ等。海賊版サイトは使わない）を探す（明示的な DOI・PMCID つきの URL は `fetch.py` が公式 OA 版を自動で取り直す）。
   - 有料・ログイン・404 でない `FAIL`（403 や JavaScript 描画、Cloudflare 確認画面）のときは、届かなかったと書く前にブラウザ取得で取り直す。本当に短い資料（1頁の要約など）は頁数や描画本文で確かめ、壁検査を保ったまま `scripts/ingest.py --short-ok` で取り込んで原文の表に（短い資料）と書く。
   - **Playwright で開くときは、サンドボックスを明示して起動する**（Python は `p.chromium.launch(chromium_sandbox=True)`、JavaScript は `chromium.launch({ chromiumSandbox: true })`）。既定の `--no-sandbox` で外のページを開かない。サンドボックスつきで起動できない環境でも `--no-sandbox` を足して開かない（CLI や MCP から起動するときも同じ）。起動できない旨をユーザーに伝え、「ユーザーのブラウザを操作できる道具」（DevTools をつなぐ MCP 等）を使うか、ユーザーに開いてローカルへ保存してもらい `scripts/ingest.py` で取り込む方法へ切り替える。

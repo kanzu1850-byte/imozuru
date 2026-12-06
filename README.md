@@ -81,6 +81,14 @@ git clone https://github.com/MaryCache/imozuru ~/src/imozuru
 mkdir -p ~/.agents/skills && ln -s ~/src/imozuru/skills/imozuru ~/.agents/skills/imozuru
 ```
 
+Codex Cloud でタスクがリポジトリの親 `/workspace` から始まる場合は、環境セットアップで次を実行してから公開します。ユーザーのスキル領域に実体を置くので、作業ディレクトリに依存しません。既存の登録があればコピーを止めます。
+
+```sh
+src=/workspace/imozuru/skills/imozuru
+dst="${CODEX_HOME:-$HOME/.codex}/skills/imozuru"
+test -f "$src/SKILL.md" && test ! -e "$dst" && test ! -L "$dst" && mkdir -p "$(dirname "$dst")" && cp -R "$src" "$dst"
+```
+
 Windows（PowerShell）では `<clone先>` をcloneした場所の絶対パスに置き換えてください。
 ジャンクションは管理者権限なしで作れます。
 
